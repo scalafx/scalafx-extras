@@ -41,8 +41,8 @@ Extras do not have direct corresponding concepts in JavaFX.
 Project Structure
 -----------------
 
-Module `scalafx-extras` contain feature implementations. Module `scalafx-extras-demos` illustrates use
-of `scalafx-extras`
+Module `scalafx-extras` contains feature implementations. Module `scalafx-extras-demos` illustrates use
+of `scalafx-extras`.
 
 SBT
 ---
@@ -66,10 +66,10 @@ The main helper methods:
 
 * `onFX` run code on FX Application thread in parallel
 * `onFXAndWait` run code on FX Application thread and wait till finished
-* `offFX` run code a thread in parallel
-* `offFXAndWait` run code a thread and wait till finished
+* `offFX` run code on a separate thread in parallel
+* `offFXAndWait` run code on a separate thread and wait till finished
 
-Example scheduling some code on FX Application thread
+Example of scheduling some code on FX Application thread
 
 ```scala
 onFX {
@@ -79,7 +79,7 @@ onFX {
 
 ```
 
-Example execution some code on a separate thread and waiting for the result of computation
+Example of executing some code on a separate thread and waiting for the result of computation
 
 ```scala
 val x = offFXAndWait {
@@ -92,7 +92,7 @@ val x = offFXAndWait {
 
 ### Simpler Display of Standard Dialogs
 
-Standard dialogs can be quickly displayed using functions provided my `ShowMessage`. For instance,
+Standard dialogs can be quickly displayed using functions provided by `ShowMessage`. For instance,
 
 ```scala
 import org.scalafx.extras.ShowMessage
@@ -152,12 +152,11 @@ Typically, there are 4 steps to using a `GenericPane`:
 3. User interaction after the pane is displayed
 
 4. Optionally, reading of input. Pane's editable content can be read using `next*()` methods. Content is read in the
-   order it is added. The whole pane content can be read multiple tiles. Remember to call `resetReadout()` to ensure
+   order it is added. The whole pane content can be read multiple times. Remember to call `resetReadout()` to ensure
    that reading is restarted from the beginning of the pane.
 
 A complete example. Shows a pane with 2 directory selection fields and a button "Print Fields". When the
-button is pressed,
-values of the directory fields are printed
+button is pressed, values of the directory fields are printed.
 
 ```scala 3
 import org.scalafx.extras.generic_pane.GenericPane
@@ -207,7 +206,7 @@ There are 3 steps to using the `GenericDialogFX`:
 3. Reading of input, once the dialog is closed, dialog content can be read using `next*()` methods. Content is read in
    the order it is added.
 
-Here is en example:
+Here is an example:
 
 ```scala
 // Create a dialog
@@ -242,7 +241,7 @@ A more elaborate example is in the `GenericDialogFXDemo`.
 
 ### Edit a Case Class object with AutoDialog
 
-`AutoDialog` can be used too quickly open auto generated dialog from case class. After closing, the dialog will return
+`AutoDialog` can be used to quickly open an auto-generated dialog from a case class. After closing, the dialog will return
 an edited version of the input case class.
 
 Here is an example of usage:
@@ -266,20 +265,20 @@ val result: Option[FilterOptions] =
 println(s"Result: $result")
 ```
 
-![GenericDialogFX Demo](notes/assets/AutoDialog.png)
+![AutoDialog Demo](notes/assets/AutoDialog.png)
 
 ### BusyWorker
 
-BusyWorker helps to run a UI task on separate threads (other than the JavaFX Application thread). It will show busy
+BusyWorker helps to run a UI task on separate threads (other than the JavaFX Application thread). It will show a busy
 cursor and disable specified nodes while the task is performed. It gives an option to show progress and status messages.
-`BusyWorker` takes care of handling exceptions and displaying error dialogs. It provides for an option to perform custom
+`BusyWorker` takes care of handling exceptions and displaying error dialogs. It provides an option to perform custom
 finish actions after the task is completed.
 
 #### Example 1
 
 Below is a simple example of using `BusyWorker`. When the task is running, `BusyWorker` will disable the root pane of
 the `parentWindow` to indicate that a task is performed. It will also change the cursor in the root pane to "busy". When
-task is done, the cursor will be changed back to default and root pane will be enabled back.
+the task is done, the cursor will be changed back to default and the root pane will be enabled again.
 
 ```scala
 new BusyWorker("Simple Task", parentWindow).doTask { () =>
@@ -290,7 +289,7 @@ new BusyWorker("Simple Task", parentWindow).doTask { () =>
 
 #### Example 2
 
-Here is a little more elaborated example. It updates a progress message and progress indicator.
+Here is a slightly more elaborate example. It updates a progress message and progress indicator.
 
 ```scala
 val buttonPane: Pane = ???
@@ -326,7 +325,7 @@ The full code example can be found in the
 
 ### Simpler Use of FXML with MVCfx Pattern
 
-Package `org.scalafx.extras.mvcfx` contains classes for creating with UI components based on FXML that use
+Package `org.scalafx.extras.mvcfx` contains classes for creating UI components based on FXML that use
 Model-View-Controller, here we call it the MVCfx Pattern. See the wiki page [MVCfx Pattern] for details.
 
 The demos module has a complete example of a simple application: [StopWatchApp][StopWatchDemo].
@@ -335,7 +334,7 @@ The demos module has a complete example of a simple application: [StopWatchApp][
 
 ImageDisplay Component is an image view with the ability to zoom in, zoom out, zoom to fit.
 It can also automatically resize to the parent size (zoom-to-fit).
-Image cane also rotated and flipped along the X and Y axis.
+The image can also be rotated and flipped along the X and Y axis.
 
 ImageDisplay provides an option to show an overlay on top of the image. Overlays scale and rotate with the image.
 
@@ -358,7 +357,7 @@ with FXML layout.
 
 ![StopWatch Demo](notes/assets/StopWatchDemo.gif)
 
-The MVCfx Pattern is described in details in [MVCfx Pattern] wiki page.
+The MVCfx Pattern is described in detail in the [MVCfx Pattern] wiki page.
 
 ### ShowMessage Demo
 
@@ -368,13 +367,13 @@ The MVCfx Pattern is described in details in [MVCfx Pattern] wiki page.
 
 ### BusyWorker Demo
 
-[BusyWorkerDemo][BusyWorkerDemo] illustrated different aspects of using `BusyWorker`.
+[BusyWorkerDemo][BusyWorkerDemo] illustrates different aspects of using `BusyWorker`.
 
 ![BusyWorker Demo](notes/assets/BusyWorkerDemo.gif)
 
 ### ImageDisplay Demo
 
-[ImageDisplayDemoApp][ImageDisplayDemo] a simple example of an application that can display images,
+[ImageDisplayDemoApp][ImageDisplayDemo] is a simple example of an application that can display images,
 with the ability to zoom in, zoom out, and fit to the current window, flip, and rotate the image.
 Illustrates use of the `ImageDisplay` component.
 
@@ -382,7 +381,7 @@ Illustrates use of the `ImageDisplay` component.
 
 ### BatchRunnerWithProgress Demo
 
-[BatchRunnerWithProgressDemoApp] demo of `BatchRunnerWithProgress` GUI.
+[BatchRunnerWithProgressDemoApp] is a demo of `BatchRunnerWithProgress` GUI.
 
 ![BatchRunnerWithProgress Demo](notes/assets/BatchRunnerProgressDemoApp.gif)
 
@@ -396,7 +395,7 @@ Discussion and Support
 ----------------------
 
 For discussion and support, please use [ScalaFX Users Group]
-or project [Discussions]. Please report issues using the projects Issue tracker.
+or project [Discussions]. Please report issues using the project's issue tracker.
 
 
 License
