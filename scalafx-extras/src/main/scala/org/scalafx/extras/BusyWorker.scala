@@ -270,11 +270,13 @@ class BusyWorker private (
   private val _progressValue    = new ReadOnlyDoubleWrapper(this, "progressValue", 0)
   private val _progressMessage  = new ReadOnlyStringWrapper(this, "progressMessage", "")
   private var _busyWorkloadName = "[NONE]"
+  private val _busy             = new ReadOnlyBooleanWrapper(this, "busy", false)
 
   /**
    * `busy` property is `true` when a worker is performing a task. Only one task can be done at a time.
+    * The property is read-only, it is updated by the worker when a task starts and finishes.
    */
-  final val busy: BooleanProperty = BooleanProperty(false)
+  final val busy: ReadOnlyBooleanProperty = _busy.readOnlyProperty
 
   /**
    * Progress indicator of a running task, if any, value are between [0 and 1].
@@ -418,13 +420,13 @@ class BusyWorker private (
     name: String = title
   ): Future[R] = {
 
-    if (busy()) {
+    if (_busy()) {
       throw new IllegalStateException("Internal error: Cannot run two workload at the same time. " +
         s"Running workload name = '${_busyWorkloadName}', new request name = '$name'.")
     }
 
     onFX {
-      busy() = true
+      _busy() = true
     }
     _busyWorkloadName = name
 
@@ -440,7 +442,7 @@ class BusyWorker private (
             // Use Option to guard against null values
             Option(node.scene()).foreach(_.cursor = Cursor.Default)
           }
-          busy() = false
+          _busy() = false
           _busyWorkloadName = "[None]"
         }
       }
