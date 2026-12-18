@@ -155,7 +155,7 @@ Typically, there are 4 steps to using a `GenericPane`:
    order it is added. The whole pane content can be read multiple tiles. Remember to call `resetReadout()` to ensure
    that reading is restarted from the beginning of the pane.
 
-A complete example in Scala 3. Shows a pane with 2 directory selection fields and a button "Print Fields". When the
+A complete example. Shows a pane with 2 directory selection fields and a button "Print Fields". When the
 button is pressed,
 values of the directory fields are printed
 
@@ -343,8 +343,8 @@ ImageDisplay provides an option to show an overlay on top of the image. Overlays
 
 Work in progress
 
-* Helper UI for running batch processing tasks, see `BatchRunnerProgressDemoApp` for example of use
-* Component for display of the progress of batch processing tasks, see `ProgressStatusDemoApp` for example of use
+* Helper UI for running batch processing tasks, see [BatchRunnerWithProgressDemoApp] for example of use
+* Component for display of the progress of batch processing tasks, see [ProgressStatusDialogDemoApp] for example of use
 
 Demos
 -----
@@ -358,17 +358,13 @@ with FXML layout.
 
 ![StopWatch Demo](notes/assets/StopWatchDemo.gif)
 
-There are slight differences between Scala 2 and 3 related to use of annotations. See [StopWatchDemo Scala 2]
-and [StopWatchDemo Scala 3] files for details. It is described in details in [MVCfx Pattern] wiki page.
+The MVCfx Pattern is described in details in [MVCfx Pattern] wiki page.
 
 ### ShowMessage Demo
 
 [ShowMessageDemoApp][ShowMessageDemo] is a full example of using `ShowMessage` and MVCfx.
 
 ![ShowMessage Demo](notes/assets/ShowMessageDemo.gif)
-
-There are slight differences between Scala 2 and 3 related to use of annotations. See [ShowMessageDemo Scala 2]
-and [ShowMessageDemo Scala 3] files for details.
 
 ### BusyWorker Demo
 
@@ -418,17 +414,11 @@ BSD-3-Clause ScalaFX license.
 
 [ShowMessageDemo]: scalafx-extras-demos/src/main/scala/org/scalafx/extras/showmessage
 
-[ShowMessageDemo Scala 2]: scalafx-extras-demos/src/main/scala-2/org/scalafx/extras/showmessage
-
-[ShowMessageDemo Scala 3]: scalafx-extras-demos/src/main/scala-3/org/scalafx/extras/showmessage
-
 [StopWatchDemo]: scalafx-extras-demos/src/main/scala/org/scalafx/extras/mvcfx/stopwatch
 
-[StopWatchDemo Scala 2]: scalafx-extras-demos/src/main/scala-2/org/scalafx/extras/mvcfx/stopwatch
+[BatchRunnerWithProgressDemoApp]: scalafx-extras-demos/src/main/scala/org/scalafx/extras/batch/BatchRunnerWithProgressDemoApp.scala
 
-[StopWatchDemo Scala 3]: scalafx-extras-demos/src/main/scala-3/org/scalafx/extras/mvcfx/stopwatch
-
-[BatchRunnerWithProgressDemoApp]: scalafx-extras-demos/src/main/scala-3/org/scalafx/extras/batch/BatchRunnerWithProgressDemoApp.scala
+[ProgressStatusDialogDemoApp]: scalafx-extras-demos/src/main/scala/org/scalafx/extras/progress_dialog/ProgressStatusDialogDemoApp.scala
 
 [ScalaFX Users Group]: https://groups.google.com/forum/#!forum/scalafx-users
 
