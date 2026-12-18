@@ -245,19 +245,14 @@ class BusyWorker private (
 
   def disabledNodes_=(implicit v: Seq[jfxs.Node]): Unit = _disabledNodes = v
 
-  override def parentWindow: Option[Window] = _parentWindow match {
-    case Some(_) => _parentWindow
-    case None    =>
-      if (disabledNodes.nonEmpty) {
-        disabledNodes.map {
-          n =>
-            val w: Window = n.scene().window()
-            w
-        }.headOption
-      } else {
-        None
-      }
-  }
+  override def parentWindow: Option[Window] =
+    // When not set explicitly, use the window of the first disabled node that is displayed in a window
+    _parentWindow.orElse(
+      disabledNodes
+        .iterator
+        .flatMap(n => org.scalafx.extras.parentWindow(n))
+        .nextOption()
+    )
 
   def parentWindow_=(v: Option[Window]): Unit = {
     _parentWindow = v

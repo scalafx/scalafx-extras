@@ -206,12 +206,11 @@ package object extras {
   /**
    * Find a parent window for a `node`.
    *
-   * @return window containing this `node`.
+   * @return window containing this `node`, `None` if the `node` is not in a scene or the scene is not in a window.
    */
   def parentWindow(node: Node): Option[Window] =
     Option(node)
-      .flatMap(n =>
-        Option(n.scene())
-          .map(s => jfxWindow2sfx(s.window()))
-      )
+      .flatMap(n => Option(n.scene()))
+      .flatMap(s => Option(s.window()))
+      .map(jfxWindow2sfx)
 }
