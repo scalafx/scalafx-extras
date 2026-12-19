@@ -30,7 +30,6 @@ package org.scalafx.extras
 import javafx.scene as jfxs
 import org.scalafx.extras.BusyWorker.SimpleTask
 import scalafx.Includes.*
-import scalafx.application.Platform
 import scalafx.beans.property.*
 import scalafx.concurrent.{Task, Worker, WorkerStateEvent}
 import scalafx.scene.{Cursor, Node}
@@ -430,20 +429,20 @@ class BusyWorker private (
     }
 
     def finishUp(): Unit = {
-      Platform.runLater {
+      // Reset the worker before calling `onFinish`, so `onFinish` can start a new task.
+      // `finishUp` is called from task's event handlers, on FX thread, so this does not block.
+      onFXAndWait {
         _progressValue.unbind()
         _progressMessage.unbind()
-        onFX {
-          _progressValue() = 0
-          _progressMessage() = ""
-          nodesToDisable.foreach { node =>
-            node.disable = false
-            // Use Option to guard against null values
-            Option(node.scene()).foreach(_.cursor = Cursor.Default)
-          }
-          _busy() = false
-          _busyWorkloadName.set(None)
+        _progressValue() = 0
+        _progressMessage() = ""
+        nodesToDisable.foreach { node =>
+          node.disable = false
+          // Use Option to guard against null values
+          Option(node.scene()).foreach(_.cursor = Cursor.Default)
         }
+        _busy() = false
+        _busyWorkloadName.set(None)
       }
 
       onFinish(task, task.state.value == Worker.State.Succeeded.delegate)
