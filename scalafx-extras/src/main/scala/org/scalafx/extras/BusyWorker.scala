@@ -37,6 +37,7 @@ import scalafx.scene.{Cursor, Node}
 import scalafx.stage.Window
 
 import java.util.concurrent.Future
+import java.util.concurrent.atomic.AtomicReference
 import scala.language.implicitConversions
 import scala.util.control.NonFatal
 
@@ -264,7 +265,9 @@ class BusyWorker private (
 
   private val _progressValue    = new ReadOnlyDoubleWrapper(this, "progressValue", 0)
   private val _progressMessage  = new ReadOnlyStringWrapper(this, "progressMessage", "")
-  private var _busyWorkloadName = "[NONE]"
+  // Name of the running workload, `None` when idle. Updated atomically, so only one task can start at a time.
+  // The `busy` property follows it on the FX thread.
+  private val _busyWorkloadName = new AtomicReference[Option[String]](None)
   private val _busy             = new ReadOnlyBooleanWrapper(this, "busy", false)
 
   /**
@@ -415,15 +418,16 @@ class BusyWorker private (
     name: String = title
   ): Future[R] = {
 
-    if (_busy()) {
+    // `compareAndSet` compares references, it works here since `None` is a singleton
+    if (!_busyWorkloadName.compareAndSet(None, Some(name))) {
+      val running = _busyWorkloadName.get().getOrElse("[None]")
       throw new IllegalStateException("Internal error: Cannot run two workload at the same time. " +
-        s"Running workload name = '${_busyWorkloadName}', new request name = '$name'.")
+        s"Running workload name = '$running', new request name = '$name'.")
     }
 
     onFX {
       _busy() = true
     }
-    _busyWorkloadName = name
 
     def finishUp(): Unit = {
       Platform.runLater {
@@ -438,7 +442,7 @@ class BusyWorker private (
             Option(node.scene()).foreach(_.cursor = Cursor.Default)
           }
           _busy() = false
-          _busyWorkloadName = "[None]"
+          _busyWorkloadName.set(None)
         }
       }
 
